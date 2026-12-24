@@ -1,5 +1,7 @@
 # Pizzaria System — gestão de pedidos
 
+[Ver os cinco projetos de Thiago Marinho da Silva](https://github.com/Thiagomdasilva/Thiagomdasilva-Trabalho_p2_transFlow/blob/main/PORTFOLIO.md)
+
 Aplicação acadêmica de Thiago Marinho da Silva para cadastrar pedidos de pizza, consultar o histórico e corrigir ou excluir pedidos. Cada pedido reúne cliente, sabor e quantidade.
 
 ## Da interface ao banco de dados
