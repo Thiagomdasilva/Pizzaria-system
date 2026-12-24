@@ -17,6 +17,7 @@ function PedidoList({
 
     async function removerPedido(id) {
 
+        if (!window.confirm("Excluir este pedido?")) return;
         await deletarPedido(id);
 
         atualizarLista();

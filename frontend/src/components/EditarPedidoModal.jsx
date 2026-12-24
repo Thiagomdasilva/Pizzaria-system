@@ -29,7 +29,7 @@ function EditarPedidoModal({
         salvarEdicao({
             cliente,
             pizza,
-            quantidade
+            quantidade: Number(quantidade)
         });
 
     }
@@ -50,7 +50,7 @@ function EditarPedidoModal({
 
                 <form onSubmit={enviar}>
 
-                    <input
+                    <input required
                         className="form-control mb-3"
                         value={cliente}
                         onChange={(e) =>
@@ -58,7 +58,7 @@ function EditarPedidoModal({
                         }
                     />
 
-                    <input
+                    <input required
                         className="form-control mb-3"
                         value={pizza}
                         onChange={(e) =>
@@ -66,9 +66,9 @@ function EditarPedidoModal({
                         }
                     />
 
-                    <input
+                    <input required
                         className="form-control mb-3"
-                        value={quantidade}
+                        type="number" min="1" step="1" value={quantidade}
                         onChange={(e) =>
                             setQuantidade(e.target.value)
                         }

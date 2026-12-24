@@ -38,7 +38,7 @@ function PedidoForm({ atualizarLista }) {
 
             <form onSubmit={salvar}>
 
-                <input
+                <input required
                     className="form-control mb-3"
                     placeholder="Cliente"
                     value={cliente}
@@ -47,7 +47,7 @@ function PedidoForm({ atualizarLista }) {
                     }
                 />
 
-                <input
+                <input required
                     className="form-control mb-3"
                     placeholder="Pizza"
                     value={pizza}
@@ -56,9 +56,9 @@ function PedidoForm({ atualizarLista }) {
                     }
                 />
 
-                <input
+                <input required
                     className="form-control mb-3"
-                    placeholder="Quantidade"
+                    type="number" min="1" step="1" placeholder="Quantidade"
                     value={quantidade}
                     onChange={(e) =>
                         setQuantidade(e.target.value)

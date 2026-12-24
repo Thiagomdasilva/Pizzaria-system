@@ -11,6 +11,11 @@ function App() {
 
             <Navbar />
 
+            {import.meta.env.MODE === "demo" && (
+                <div className="container mt-3 text-secondary small">
+                    Demonstração · Dados fictícios. Recarregue para restaurar os pedidos.
+                </div>
+            )}
             <Home />
 
         </>

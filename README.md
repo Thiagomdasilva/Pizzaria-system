@@ -4,6 +4,34 @@
 
 Aplicação acadêmica de Thiago Marinho da Silva para cadastrar pedidos de pizza, consultar o histórico e corrigir ou excluir pedidos. Cada pedido reúne cliente, sabor e quantidade.
 
+## Experimentar sem banco de dados
+
+Com Node.js 22.12 ou superior, execute na raiz do projeto:
+
+```sh
+cd frontend
+npm ci
+npm run demo
+```
+
+Abra o endereço indicado pelo Vite. Cadastre um pedido, filtre por sabor, edite a quantidade e exclua o registro. A demonstração usa dados fictícios em memória e reinicia ao recarregar. O modo normal (`npm run dev`) continua usando a API.
+
+![Tela da demonstração com pedidos fictícios](docs/pizza.png)
+
+## Arquitetura
+
+```mermaid
+flowchart TD
+  A["Interface React"] --> B{"Modo"}
+  B -->|Demonstração| C["Pedidos em memória"]
+  B -->|Normal| D["Axios e FastAPI"]
+  D --> E["Casos de uso"]
+  E --> F["Repositório SQLAlchemy"]
+  F --> G["MySQL"]
+```
+
+[Verificação automática](.github/workflows/ci.yml) executa cinco testes com Pytest e compila o front-end em ambos os modos.
+
 ## Da interface ao banco de dados
 
 - **Interface** — [React e Vite](frontend/src/App.jsx), com Bootstrap e Axios.
@@ -54,4 +82,4 @@ python -m pip install -r requirements.txt
 python -m pytest -q tests/test_pedido.py
 ```
 
-Os [cinco testes](backend/tests/test_pedido.py) cobrem criação, listagem, busca, atualização e exclusão. Eles usam um [repositório em memória](backend/tests/fakes/fake_pedido_repository.py). Na revisão do projeto, as cinco funções foram executadas diretamente em Python e todas as asserções passaram. A integração entre navegador, API e MySQL ainda requer validação conjunta.
+Os [cinco testes](backend/tests/test_pedido.py) cobrem criação, listagem, busca, atualização e exclusão. Eles usam um [repositório em memória](backend/tests/fakes/fake_pedido_repository.py). Os cinco testes passaram localmente com Pytest. No modo de demonstração, cadastro, filtro, edição e exclusão foram verificados no Chromium. A integração com MySQL requer validação separada.
