@@ -1,229 +1,55 @@
-🍕 Pizzaria System
+# Pizzaria System — gestão de pedidos
 
-Sistema de gerenciamento de pedidos para uma pizzaria
-⸻
+Aplicação acadêmica de Thiago Marinho da Silva para cadastrar pedidos de pizza, consultar o histórico e corrigir ou excluir pedidos. Cada pedido reúne cliente, sabor e quantidade.
 
-Autor
+## Da interface ao banco de dados
 
-Thiago Marinho da Silva
+- **Interface** — [React e Vite](frontend/src/App.jsx), com Bootstrap e Axios.
+- **API** — as [rotas FastAPI](backend/api/routes/pedido_routes.py) recebem as requisições HTTP e acionam os casos de uso.
+- **Domínio** — a [entidade Pedido](backend/domain/entities/pedido.py) e a interface do repositório separam as regras da aplicação do acesso ao banco.
+- **Persistência** — o [repositório](backend/repositories/pedido_repository.py) usa SQLAlchemy com MySQL. Nos testes, uma implementação em memória substitui o banco.
 
-Matrícula: 202322140
+## Executar localmente
 
-Curso: Engenharia de Software
+Pré-requisitos: Docker com Compose, Node.js e npm. Para executar os testes separadamente, use Python em um ambiente virtual.
 
-⸻
+Na raiz do projeto, confira as configurações de desenvolvimento em [docker-compose.yml](docker-compose.yml). Use dados fictícios e credenciais locais descartáveis.
 
-Descrição
+```sh
+docker compose up -d --build
+docker compose logs api
+```
 
-O Pizzaria System é uma aplicação Full Stack desenvolvida para realizar o gerenciamento completo de pedidos de uma pizzaria.
+O Compose inicia o MySQL e a API. Aguarde o banco ficar disponível e abra [a documentação interativa](http://localhost:8000/docs). O MySQL usa a porta 3307 do host.
 
-A aplicação possui uma arquitetura organizada baseada em princípios de Engenharia de Software e utiliza:
+Em outro terminal, a partir da raiz, inicie a interface:
 
-* React
-* FastAPI
-* MySQL
-* Bootstrap
-* Axios
-* Docker
-* Testes automatizados
-
-⸻
-
-Funcionalidades
-
-Cadastro de pedidos
-
-Permite registrar:
-
-* Cliente
-* Pizza escolhida
-* Quantidade
-
-⸻
-
-Listagem de pedidos
-
-Exibe todos os pedidos cadastrados.
-
-⸻
-
-Busca de pedidos
-
-Permite localizar pedidos rapidamente.
-
-⸻
-
-Edição de pedidos
-
-Atualiza os dados de pedidos já cadastrados.
-
-⸻
-
-Exclusão de pedidos
-
-Remove pedidos do sistema com confirmação.
-
-⸻
-
-Dashboard
-
-Apresenta informações resumidas dos pedidos cadastrados.
-
-⸻
-
-Sistema de Login
-
-Controle de acesso do usuário.
-
-⸻
-
-Notificações
-
-Mensagens de sucesso e erro para melhor experiência do usuário.
-
-⸻
-
-API REST
-
-Endpoints:
-
-* GET
-* POST
-* PUT
-* DELETE
-
-⸻
-
-Testes Automatizados
-
-Validação das funcionalidades principais do sistema.
-
-⸻
-
-Tecnologias Utilizadas
-
-Frontend
-
-* React
-* Vite
-* Bootstrap
-* Axios
-* React Icons
-
-Backend
-
-* Python
-* FastAPI
-* SQLAlchemy
-* Pydantic
-* Uvicorn
-
-Banco de Dados
-
-* MySQL
-
-Ferramentas
-
-* Docker
-* Docker Compose
-* Git
-* GitHub
-
-⸻
-
-Arquitetura
-
-O backend foi organizado utilizando conceitos de:
-
-* Domain
-* Use Cases
-* Repository Pattern
-* Factory Pattern
-* Services
-* Entities
-* Interfaces
-
-Estrutura principal:
-
-backend/
-├── api
-├── domain
-├── factories
-├── infrastructure
-├── repositories
-├── schemas
-├── services
-├── tests
-└── use_cases
-frontend/
-├── components
-├── pages
-└── services
-
-⸻
-
-Como executar
-
-Backend
-
-cd backend
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload
-
-Servidor:
-
-http://localhost:8000
-
-⸻
-
-Frontend
-
+```sh
 cd frontend
 npm install
 npm run dev
+```
 
-Aplicação:
+Acesse [a interface local](http://localhost:5173). Para encerrar, interrompa o Vite e execute `docker compose down` na raiz.
 
-http://localhost:5173
+## Operações da API
 
-⸻
+| Método | Caminho | Operação |
+| --- | --- | --- |
+| POST | `/pedido` | Criar |
+| GET | `/pedido` | Listar |
+| GET | `/pedido/{id}` | Buscar por identificador |
+| PUT | `/pedido/{id}` | Atualizar |
+| DELETE | `/pedido/{id}` | Excluir |
 
-Docker
+## Testes dos casos de uso
 
-Executar:
+A partir da raiz, com o ambiente virtual ativado:
 
-docker-compose up --build
+```sh
+cd backend
+python -m pip install -r requirements.txt
+python -m pytest -q tests/test_pedido.py
+```
 
-⸻
-
-Objetivos do Projeto
-
-Este sistema foi desenvolvido para aplicar conceitos de:
-
-* Engenharia de Software
-* Desenvolvimento Full Stack
-* APIs REST
-* React
-* FastAPI
-* Banco de Dados
-* Arquitetura em Camadas
-* Padrões de Projeto
-* Testes Automatizados
-
-⸻
-
-Resultado
-
-O projeto entrega uma solução completa para gerenciamento de pedidos de uma pizzaria, permitindo cadastrar, consultar, editar e excluir pedidos através de uma interface moderna integrada a uma API desenvolvida em FastAPI.
-
-⸻
-
-Desenvolvido por
-
-Thiago Marinho da Silva
-
-Matrícula: 202322140
-
-Engenharia de Software
+Os [cinco testes](backend/tests/test_pedido.py) cobrem criação, listagem, busca, atualização e exclusão. Eles usam um [repositório em memória](backend/tests/fakes/fake_pedido_repository.py). Na revisão do projeto, as cinco funções foram executadas diretamente em Python e todas as asserções passaram. A integração entre navegador, API e MySQL ainda requer validação conjunta.
